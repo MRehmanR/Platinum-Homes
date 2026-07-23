@@ -1,0 +1,8 @@
+# Frontend-only generated files. Repository-wide rules live in ../.gitignore.
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.local

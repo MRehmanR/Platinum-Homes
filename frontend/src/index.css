@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@layer base {
+  /* Default = MIDNIGHT (dark luxe platinum) */
+  :root {
+    --background: 222 30% 8%;
+    --foreground: 40 22% 92%;
+
+    --card: 222 28% 11%;
+    --card-foreground: 40 22% 92%;
+
+    --popover: 222 28% 11%;
+    --popover-foreground: 40 22% 92%;
+
+    --primary: 42 60% 62%;             /* champagne gold */
+    --primary-foreground: 222 30% 8%;
+    --primary-glow: 42 80% 72%;
+
+    --secondary: 222 22% 16%;
+    --secondary-foreground: 40 22% 92%;
+
+    --muted: 222 18% 18%;
+    --muted-foreground: 40 10% 65%;
+
+    --accent: 200 50% 65%;             /* steel blue accent */
+    --accent-foreground: 222 30% 8%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 40 22% 96%;
+
+    --border: 222 18% 20%;
+    --input: 222 18% 20%;
+    --ring: 42 60% 62%;
+
+    --ink: 222 40% 4%;
+    --platinum: 40 22% 92%;
+
+    --gradient-luxe: linear-gradient(135deg, hsl(42 60% 62%), hsl(38 80% 70%));
+    --gradient-night: linear-gradient(160deg, hsl(222 35% 10%), hsl(222 28% 14%));
+    --gradient-glow: radial-gradient(circle at 30% 20%, hsl(42 60% 62% / 0.18), transparent 60%);
+    --shadow-soft: 0 20px 60px -20px hsl(0 0% 0% / 0.55);
+    --shadow-card: 0 10px 30px -12px hsl(0 0% 0% / 0.45);
+    --shadow-gold: 0 10px 40px -10px hsl(42 60% 62% / 0.45);
+
+    --radius: 0.85rem;
+
+    --sidebar-background: 222 30% 8%;
+    --sidebar-foreground: 40 22% 92%;
+    --sidebar-primary: 42 60% 62%;
+    --sidebar-primary-foreground: 222 30% 8%;
+    --sidebar-accent: 222 22% 16%;
+    --sidebar-accent-foreground: 40 22% 92%;
+    --sidebar-border: 222 18% 20%;
+    --sidebar-ring: 42 60% 62%;
+  }
+
+  /* PLATINUM = light theme */
+  .theme-platinum {
+    --background: 40 30% 96%;
+    --foreground: 222 35% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 35% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 35% 12%;
+    --primary: 36 55% 48%;
+    --primary-foreground: 40 30% 98%;
+    --primary-glow: 42 75% 60%;
+    --secondary: 40 18% 90%;
+    --secondary-foreground: 222 35% 12%;
+    --muted: 40 14% 88%;
+    --muted-foreground: 222 12% 38%;
+    --accent: 200 45% 45%;
+    --accent-foreground: 40 30% 98%;
+    --border: 40 14% 84%;
+    --input: 40 14% 84%;
+    --ring: 36 55% 48%;
+    --ink: 222 35% 12%;
+    --gradient-luxe: linear-gradient(135deg, hsl(36 55% 48%), hsl(42 75% 60%));
+    --gradient-night: linear-gradient(160deg, hsl(40 30% 96%), hsl(40 22% 92%));
+    --gradient-glow: radial-gradient(circle at 30% 20%, hsl(42 75% 60% / 0.15), transparent 60%);
+    --shadow-soft: 0 20px 60px -20px hsl(222 30% 30% / 0.18);
+    --shadow-card: 0 8px 30px -12px hsl(222 30% 30% / 0.14);
+    --shadow-gold: 0 10px 40px -10px hsl(36 55% 48% / 0.30);
+  }
+
+  /* SEPIA = warm editorial */
+  .theme-sepia {
+    --background: 36 38% 94%;
+    --foreground: 20 30% 14%;
+    --card: 36 42% 98%;
+    --card-foreground: 20 30% 14%;
+    --popover: 36 42% 98%;
+    --popover-foreground: 20 30% 14%;
+    --primary: 14 62% 45%;
+    --primary-foreground: 36 42% 98%;
+    --primary-glow: 18 78% 58%;
+    --secondary: 32 28% 86%;
+    --secondary-foreground: 20 25% 18%;
+    --muted: 34 24% 88%;
+    --muted-foreground: 20 14% 38%;
+    --accent: 38 65% 50%;
+    --accent-foreground: 20 25% 12%;
+    --border: 30 20% 82%;
+    --input: 30 20% 82%;
+    --ring: 14 62% 45%;
+    --ink: 22 30% 15%;
+    --gradient-luxe: linear-gradient(135deg, hsl(14 62% 45%), hsl(28 70% 55%));
+    --gradient-night: linear-gradient(160deg, hsl(36 38% 94%), hsl(34 30% 88%));
+    --gradient-glow: radial-gradient(circle at 30% 20%, hsl(14 62% 45% / 0.15), transparent 60%);
+    --shadow-soft: 0 20px 60px -20px hsl(14 40% 30% / 0.25);
+    --shadow-card: 0 8px 30px -12px hsl(20 30% 20% / 0.18);
+    --shadow-gold: 0 10px 40px -10px hsl(14 62% 45% / 0.30);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Outfit', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .gradient-luxe { background: var(--gradient-luxe); }
+  .gradient-night { background: var(--gradient-night); }
+  .gradient-glow { background: var(--gradient-glow); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .glass {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid hsl(var(--border) / 0.6);
+  }
+  .text-gold {
+    background: var(--gradient-luxe);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-float { animation: float-slow 6s ease-in-out infinite; }
+.animate-fade-up { animation: fade-up 0.7s ease-out both; }
+.animate-scale-in { animation: scale-in 0.5s ease-out both; }
